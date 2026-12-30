@@ -48,13 +48,19 @@ h2{font-family:"theboldfont",Impact,"Arial Black",sans-serif;font-weight:normal;
 .card.hot{background:#f7e591;color:#1a1919}
 .card{letter-spacing:.02em}
 .card b{display:block;font-size:calc(1.02rem + 9px);line-height:1.3}
+/* vaalea teema: valkoiset laatikot pehmeällä varjolla */
+:root:not([data-theme="dark"]) .card{background:#fff;border-radius:22px;box-shadow:2px 4px 12px rgba(0,0,0,.08);transition:box-shadow .3s cubic-bezier(.25,.1,.25,1)}
+:root:not([data-theme="dark"]) .card.imp{background:var(--imp)}
+:root:not([data-theme="dark"]) .card.hot{background:#f7e591}
+@media (hover:hover){:root:not([data-theme="dark"]) a.card:hover{box-shadow:2px 4px 16px rgba(0,0,0,.16)}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
 .card p{margin:3.5px 0 0;font-size:.85rem;line-height:1.4}
 .age{position:absolute;top:12px;right:14px;font-size:.78rem;opacity:.75}
 .who{background:var(--who);color:#1a1919;border-radius:0 0 12px 12px;padding:14px 12px 8px;margin:-8px 22px 0;font-size:.8rem;position:relative;z-index:0}
 .pic{width:100%;aspect-ratio:16/9;border-radius:10px;margin-top:10px;display:flex;align-items:center;justify-content:center;font-size:3rem}
 #fab{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20}
-#ball{width:54px;height:54px;border-radius:50%;border:0;background:var(--text);color:var(--bg);font-size:1.4rem;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.3)}
-#menu{display:none;position:absolute;bottom:64px;left:0;background:var(--bg);border:1px solid var(--box);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.2);padding:6px;min-width:243px;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#ball{width:52px;height:52px;border-radius:50%;border:0;background:var(--text);color:var(--bg);font-size:1.4rem;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+#menu{display:none;position:absolute;bottom:62px;left:0;background:var(--bg);border:1px solid var(--box);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.2);padding:6px;min-width:240px}
 #menu.open{display:block}
 #menu a{display:block;padding:10px 12px;border-radius:8px;color:var(--text);text-decoration:none;font-size:.95rem}
 #menu a:hover,#menu a.on{background:var(--box)}
@@ -62,27 +68,18 @@ h2{font-family:"theboldfont",Impact,"Arial Black",sans-serif;font-weight:normal;
 #menu .row span{flex:1;font-size:.95rem}
 #menu .row .grip{flex:none;cursor:grab;touch-action:none;padding:6px 8px;font-size:1.1rem;opacity:.6;user-select:none}
 #menu .row.drag{position:relative;z-index:30;background:var(--bg);border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.28)}
-#menu .edit{display:block;width:100%;margin-top:2px;padding:10px 12px;border:0;border-radius:8px;background:none;text-align:left;font:inherit;font-size:.95rem;opacity:.75;cursor:pointer;color:var(--text)}
-#menu .edit:hover{background:var(--box);opacity:1}
+#menu .edit{display:block;width:100%;margin-top:6px;padding:10px 12px;border:0;border-top:1px solid var(--box);background:none;text-align:left;font:inherit;font-size:.85rem;opacity:.75;cursor:pointer;color:var(--text)}
 @media (min-width:1340px){
 #logo{left:calc(50% - 643px);transform:none;top:calc(13px + env(safe-area-inset-top,0px))}
 main{padding-top:20px;margin-left:calc(50% - 409px);margin-right:0}
 #ball{display:none}
-#menu{display:block;position:fixed;right:calc(50% + 410px);left:auto;top:110px;bottom:auto;width:233px;min-width:0;max-height:calc(100vh - 130px);overflow:auto;background:none;border:0;box-shadow:none;padding:0}
+#menu{display:block;position:fixed;right:calc(50% + 413px);left:auto;top:110px;bottom:auto;width:230px;min-width:0;max-height:calc(100vh - 130px);overflow:auto;background:none;border:0;box-shadow:none;padding:0}
 #menu a,#menu .edit{font-size:1.05rem}
 #side{display:block;position:absolute;left:calc(50% + 195px);top:110px;width:230px}
 }
 .addcat{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;background:var(--text);color:var(--bg);font:inherit;font-weight:600;cursor:pointer;outline:2px dashed var(--bg);outline-offset:-7px}
 .addcat span{font-size:1.4rem;line-height:1}
 main .addcat{margin-top:26px}
-#menu .addcat{width:85%;margin:14px auto 8px;padding:11px;font-size:.8em;border-radius:11px;outline-offset:-6px}
-#menu .addcat span{font-size:1.12rem}
-#menu .sep{margin:6px 12px}
-#menu>:is(a,.row,.edit,.addcat){position:relative}
-#menu>:is(a,.row,.edit,.addcat)+:is(a,.row,.edit,.addcat){margin-top:13px}
-#menu>:is(a,.row,.edit,.addcat)+:is(a,.row,.edit,.addcat)::before{content:"";position:absolute;left:24px;right:24px;height:1px;background:var(--line);opacity:.5;pointer-events:none;top:-7px}
-#menu>:is(a,.row,.edit,.addcat)+.addcat::before{left:calc(24px - 8.82%);right:calc(24px - 8.82%)}
-#menu>.addcat{margin-bottom:0}
 .sep{margin:26px 6px 8px;border-top:1px solid var(--line)}
 #menu .row .x{border:0;background:none;color:var(--text);cursor:pointer;font-size:1rem;padding:6px 8px;opacity:.7}
 .empty{opacity:.65;font-size:.9rem;margin:10px 2px}
@@ -138,21 +135,18 @@ main .addcat{margin-top:26px}
 :root[data-dys="1"] #obOv{--display:"OpenDyslexic",system-ui,sans-serif}
 #obSheet{position:relative;background:var(--pop);color:var(--text);border-radius:20px;width:100%;height:100%;max-width:1120px;display:flex;flex-direction:column;overflow:hidden}
 #obOv button,#obOv input,#obOv textarea{font:inherit;color:inherit}
-/* puhelin zoomaa kenttään, jonka teksti on alle 16 px; pidetään kentät 16 px:ssä */
-@media (pointer:coarse){input,textarea,select{font-size:16px!important}}
 #obOv :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #obOv [hidden]{display:none}
 #obOv .x{position:absolute;z-index:5;top:12px;right:12px;width:42px;height:42px;border:0;border-radius:50%;background:none;cursor:pointer;font-size:1.15rem;display:flex;align-items:center;justify-content:center;opacity:.75}
 #obOv .x *{pointer-events:none}
 #obOv .x:hover{background:var(--box);opacity:1}
 #obOv .welcome{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;gap:18px;overflow:auto;container-type:inline-size}
-#obOv .wlogo{display:block;width:clamp(120px,18cqi,193px);max-width:100%;margin:0;color:var(--text)}
+#obOv .wlogo{display:block;width:193px;max-width:100%;margin:0;color:var(--text)}
 #obOv .wlogo text{font-family:"theboldfont",Impact,"Arial Black",sans-serif;fill:currentColor}
 #obOv .welcome h1{font-family:var(--display);font-weight:normal;font-size:10.4cqi;line-height:1;margin:0;white-space:nowrap}
 :root[data-dys="1"] #obOv .welcome h1{font-size:13.26cqi}
 #obOv .welcome p{margin:-14px 0 0;max-width:100%;font-size:1.1rem;line-height:1.6;color:var(--muted)}
 #obOv .go{margin-top:12px;width:50%;min-width:200px;padding:18px 24px;border:0;border-radius:14px;background:var(--text);color:var(--pop);font-size:1.1rem;font-weight:600;cursor:pointer}
-#obOv .go:focus,#obOv .go:focus-visible{outline:none}
 #obOv .choice{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr)}
 #obOv .choice .div{background:var(--line);margin:56px 0}
 #obOv .opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:40px 28px;margin:16px;border:0;border-radius:18px;background:none;cursor:pointer;text-align:center;min-width:0;container-type:inline-size}
@@ -165,7 +159,7 @@ main .addcat{margin-top:26px}
 #obOv .chead{padding:18px 64px 14px 24px;border-bottom:1px solid var(--line)}
 #obOv .chead h3{margin:0;font-size:1.3rem}
 #obOv .cbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 230px}
-#obOv .form{overflow:auto;overscroll-behavior:contain;padding:18px 24px 24px;min-width:0}
+#obOv .form{overflow:auto;padding:18px 24px 24px;min-width:0}
 #obOv .done{border-left:1px solid var(--line);padding:18px;overflow:auto}
 #obOv .done h4,#obOv .sec h4{margin:0 0 8px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
 #obOv .done ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
@@ -180,7 +174,6 @@ main .addcat{margin-top:26px}
 #obOv .tile:hover{border-color:var(--text)}
 #obOv .tile .tn{font-family:var(--display);font-size:1.35rem;line-height:1.05;text-transform:uppercase;overflow-wrap:break-word;hyphens:auto;padding-right:20px;max-width:100%}
 #obOv .tile .tn.long{font-size:1.02rem}
-#obOv .tile .tn .yl{font-size:calc(1em - 3px)}
 :root[data-dys="1"] #obOv .tile .tn{text-transform:none;font-size:1.05rem}
 #obOv .tile .tm{font-size:.78rem;color:var(--muted)}
 #obOv .tile .ck{position:absolute;top:10px;right:12px;font-weight:700}
@@ -194,9 +187,8 @@ main .addcat{margin-top:26px}
 #obOv .gtile .tm{padding-right:44px}
 #obOv .gexp{position:absolute;right:10px;bottom:10px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--pop);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;line-height:1}
 #obOv .gexp:hover{border-color:var(--text)}
-#obOv .gexp{transition:transform .3s ease}
 #obOv .gexp[aria-expanded="true"]{transform:rotate(180deg)}
-#obOv .gkids{grid-column:1/-1;margin:0 -13px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:12px;border:1px dashed var(--line);border-radius:16px;background:var(--box)}
+#obOv .gkids{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:12px;border:1px dashed var(--line);border-radius:16px;background:var(--box)}
 #obOv .sec{margin-top:22px}
 #obOv .sec:first-child{margin-top:0}
 #obOv .sec.bad h4{color:var(--err)}
@@ -228,7 +220,6 @@ main .addcat{margin-top:26px}
 #obOv .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 #obOv .chip{display:inline-flex;align-items:center;gap:4px;background:var(--box);border-radius:999px;padding:4px 4px 4px 12px;font-size:.88rem;max-width:100%}
 #obOv .chip.v{font-size:.8rem;padding:2px 2px 2px 10px;color:var(--muted)}
-#obOv .chip .stm{margin-left:4px;font-size:.78em;color:var(--muted)}
 #obOv .chip button{border:0;background:none;cursor:pointer;width:26px;height:26px;border-radius:50%;line-height:1}
 #obOv .chip button:hover{background:var(--line)}
 #obOv .kw{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
@@ -245,13 +236,10 @@ main .addcat{margin-top:26px}
 #obOv .aip .row{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:12px 0}
 #obOv .aip .row:last-child{margin-bottom:0}
 #obOv .aip .st{margin-right:auto;font-size:.8rem;color:var(--muted)}
-#obOv .cfoot{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;padding:14px 24px;border-top:1px solid var(--line)}
+#obOv .cfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;padding:14px 24px;border-top:1px solid var(--line)}
 #obOv .cfoot .msg{margin-right:auto;font-size:.88rem;min-width:0}
 #obOv .cfoot .msg.ok{color:var(--ok)}
 #obOv .cfoot .msg.err{color:var(--err)}
-#obOv .askov{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px}
-#obOv .askdlg{background:var(--pop);color:var(--text);width:100%;max-width:520px;border-radius:18px;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
-#obOv .askdlg h3{margin:4px 0 12px;font-size:1.25rem}
 #obOv .confirm{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;padding:12px 24px;background:var(--box)}
 #obOv .confirm span{margin-right:auto}
 @media (max-width:760px){
@@ -265,14 +253,6 @@ main .addcat{margin-top:26px}
  #obOv .done h4{display:inline;margin-right:8px}
  #obOv .chead{padding-left:16px}
  #obOv .form,#obOv .cfoot,#obOv .confirm{padding-left:16px;padding-right:16px}
- #obOv .own{grid-template-rows:minmax(0,1fr)}
- #obOv .own .done{display:none}
- #obOv #srcSug{max-height:none;overflow:visible}
- #obOv .cfoot{flex-wrap:nowrap;gap:8px;padding-top:12px;padding-bottom:12px}
- #obOv .cfoot .msg{position:absolute;left:16px;right:16px;bottom:100%;margin:0;padding:8px 0;background:var(--pop)}
- #obOv .cfoot .msg:empty{display:none}
- #obOv .cfoot .tl{flex:1 1 0;min-width:0;margin-right:auto;text-align:left;font-size:.85rem;line-height:1.25;padding:4px 0}
- #obOv .cfoot .btn{flex:none;white-space:nowrap;font-size:.85rem;padding:9px 12px}
 }
 @media (prefers-reduced-motion:reduce){#obOv .done li.new{animation:none}}
 /* first-category button on the home page */
@@ -295,42 +275,16 @@ function setTheme(t){THEME=t;document.documentElement.setAttribute("data-theme",
 setTheme(THEME);
 var DYS=false;try{DYS=localStorage.getItem("dys")==="1"}catch(e){}
 function setDys(v){DYS=v;document.documentElement.setAttribute("data-dys",v?"1":"0");try{localStorage.setItem("dys",v?"1":"0")}catch(e){}}
-// lukihäiriötila on toistaiseksi piilossa: nappi ei näy eikä tallennettua tilaa käytetä (tallennettu arvo säilyy)
-var DYS_UI=false;
-if(DYS_UI)setDys(DYS);else{DYS=false;document.documentElement.setAttribute("data-dys","0")}
+setDys(DYS);
 var H=3600000,D=86400000,T=Date.UTC(2026,10,15,8,0,0);
 var CATS={};var BASE=["suomi","jalkapallo","teknologia","maailma","musiikki"];
 var DATA={};
 function two(t){var m=(t||"").match(/[^.!?]+[.!?]+/g);return m?m.slice(0,2).join(" ").trim():(t||"")}
-var ALL=[],WCAT=[],FEEDS={},SRCOF={},ALIAS={},LOADED={},LOADING={};
-// Uutiset ladataan vain niille syötteille, joita käyttäjän kategoriat tarvitsevat.
-// Tiedostot (sama sääntö kuin skriptit/hae_lahteet.py:ssä):
-//   data/<lähde>/<lähde>.json             koko lähde (kaikki alalähteet yhdessä)
-//   data/<lähde>/<lähde>_<alalähde>.json  yksi alalähde
-function wholeFile(sid){return "data/"+sid+"/"+sid+".json"}
-function feedFile(fid){return "data/"+fid.split("_")[0]+"/"+fid+".json"}
-var IDOK=/^[a-z0-9][a-z0-9-]*$/,FIDOK=/^[a-z0-9][a-z0-9-]*(_[a-z0-9][a-z0-9-]*)?$/;
-function addItems(j){if(!j)return;var hp=Date.parse(j.haettu)||Date.now();ALL=ALL.concat((j.uutiset||[]).map(function(x){return{t:x.t,s:two(x.s),u:x.u,p:Date.parse(x.p)||hp,img:x.i,l:x.l,imp:false,hot:false,who:""}}))}
-function getFile(u,ids){var pr=fetch(u+"?"+Date.now()).then(function(r){return r.ok?r.json():null}).then(addItems).catch(function(){}).then(function(){ids.forEach(function(f){LOADED[f]=1})});ids.forEach(function(f){LOADING[f]=pr})}
-// Jos käyttäjä tarvitsee lähteen kaikki syötteet, ladataan koko lähteen tiedosto kerralla; muuten vain valitut alalähteet.
-function loadFeeds(ids){var by={};ids.forEach(function(f){if(!FIDOK.test(f)||LOADED[f]||LOADING[f])return;var s=SRCOF[f]||f.split("_")[0];(by[s]=by[s]||[]).push(f)});
-Object.keys(by).forEach(function(s){var w=by[s],all=FEEDS[s]||[];
-if(all.length&&all.every(function(f){return w.indexOf(f)>-1}))getFile(wholeFile(s),all);else w.forEach(function(f){getFile(feedFile(f),[f])})});
-return Promise.all(ids.map(function(f){return LOADING[f]}).filter(Boolean))}
-// lahteet.json ladataan vain lähteiden nimiä ja syötteitä varten. WCAT = valittavat lähteet ja alalähteet,
-// FEEDS = lähteen tai alalähteen id -> sen syötteet (koko lähde = kaikki alalähteet), ALIAS = vanha_id -> nykyinen id
-function loadCat(){return fetch("lahteet.json").then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;var C=[];FEEDS={};SRCOF={};ALIAS={};
-(j.lahteet||[]).forEach(function(s){if(!IDOK.test(s.id||"")||FEEDS[s.id])return;var subs=(s.alalahteet||[]).filter(function(a){return IDOK.test(a.id||"")&&a.rss}),own=[],K=[];
-if(subs.length)subs.forEach(function(a){var fid=s.id+"_"+a.id;if(FEEDS[fid])return;own.push(fid);FEEDS[fid]=[fid];SRCOF[fid]=s.id;if(a.vanha_id)ALIAS[a.vanha_id]=fid;K.push({id:fid,nimi:s.nimi+" – "+a.nimi,kieli:a.kieli||s.kieli,rss:a.rss,yla:s.id})});
-else if(s.rss){own.push(s.id);SRCOF[s.id]=s.id}
-if(!own.length)return;if(s.vanha_id)ALIAS[s.vanha_id]=s.id;FEEDS[s.id]=own;C.push({id:s.id,nimi:s.nimi,kieli:s.kieli,rss:s.rss||""});C=C.concat(K)});
-WCAT=C}).catch(function(){})}
-function feedsOf(id){return FEEDS[ALIAS[id]||id]||[]}
-function allFeeds(){var o=[];Object.keys(FEEDS).forEach(function(k){FEEDS[k].forEach(function(f){if(o.indexOf(f)<0)o.push(f)})});return o}
-// kategorian syötteet; ilman listasta valittuja lähteitä kategoria hakee kaikista lähteistä
-function srcFeeds(src){var ids=wSrcIds(src);if(!ids.length)return allFeeds();var o=[];ids.forEach(function(i){feedsOf(i).forEach(function(f){if(o.indexOf(f)<0)o.push(f)})});return o}
-function needFeeds(){var o=[];Object.keys(CUSTOM).forEach(function(c){srcFeeds(CUSTOM[c].src).forEach(function(f){if(o.indexOf(f)<0)o.push(f)})});return o}
-function load(){return Promise.all([loadCat(),window.obLoad?obLoad():null]).then(function(){return loadFeeds(needFeeds())})}
+var ALL=[],WCAT=[];
+function loadAll(){return fetch("kaikki.json?"+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;var hp=Date.parse(j.haettu)||Date.now();ALL=(j.uutiset||[]).map(function(x){return{t:x.t,s:two(x.s),u:x.u,p:Date.parse(x.p)||hp,img:x.i,l:x.l,imp:false,hot:false,who:""}})}).catch(function(){})}
+function loadCat(){return fetch("lahteet.json").then(function(r){return r.ok?r.json():null}).then(function(j){if(j)WCAT=j.lahteet||[]}).catch(function(){})}
+// uutiset tulevat vain kaikki.json-tiedostosta (lahteet.json-lähteet); news.json ei ole enää käytössä
+function load(){return Promise.all([loadAll(),loadCat(),window.obLoad?obLoad():null])}
 function age(p){var s=Math.max(0,Math.floor((Date.now()-p)/1000));
 if(s<60)return s+"s";if(s<3600)return Math.floor(s/60)+"m";if(s<86400)return Math.floor(s/3600)+"h";return Math.floor(s/86400)+"d"}
 function pic(n,k){return n.img?'<img class="pic" src="'+wesc(n.img)+'" alt="" style="width:100%;object-fit:cover" onerror="this.remove()">':''}
@@ -373,11 +327,8 @@ function save(){try{localStorage.setItem("order",JSON.stringify(ORDER))}catch(e)
 var DRAFT=null,drag=null;
 function menu(k){var h='<a href="#koti" class="'+(!CATS[k]?'on':'')+'">Koti</a>';
 (EDIT?DRAFT:ORDER).forEach(function(c){h+=EDIT?'<div class="row" data-c="'+c+'"><span class="grip" aria-label="Vedä siirtääksesi">⠿</span><span>'+CATS[c]+'</span>'+(CUSTOM[c]?'<button class="x" data-editcat="'+c+'" aria-label="Muokkaa kategoriaa">✎</button>':'')+'<button class="x" data-del="'+c+'" aria-label="Poista kategoria">✕</button></div>':'<a href="#'+c+'" class="'+(c===k?'on':'')+'">'+CATS[c]+'</a>'});
-return h+'<button class="addcat" data-addcat="1"><span>+</span> Lisää kategoria</button><button class="edit" id="editbtn">'+(EDIT?'Valmis':'Muokkaa järjestystä')+'</button><div class="sep"></div><button class="edit" id="themebtn">'+(THEME==="dark"?"Vaalea teema":"Tumma teema")+'</button>'+(DYS_UI?'<button class="edit" id="dysbtn">'+(DYS?"Lukihäiriötila: päällä":"Lukihäiriötila: pois")+'</button>':'')+'<div class="sep"></div><button class="edit" id="exportbtn">Vie asetukset</button><button class="edit" id="importbtn">Tuo asetukset</button>'}
-function route(keep){
-// etusivun osoite pidetään siistinä: #koti poistetaan osoiteriviltä (selaimen historia toimii edelleen)
-if(location.hash==="#koti"&&history.replaceState)history.replaceState(null,"",location.pathname+location.search);
-var k=(location.hash||"#koti").slice(1);
+return h+'<button class="addcat" data-addcat="1"><span>+</span> Lisää kategoria</button><button class="edit" id="editbtn">'+(EDIT?'Valmis':'Muokkaa järjestystä')+'</button><div class="sep"></div><button class="edit" id="themebtn">'+(THEME==="dark"?"Vaalea teema":"Tumma teema")+'</button><button class="edit" id="dysbtn">'+(DYS?"Lukihäiriötila: päällä":"Lukihäiriötila: pois")+'</button><div class="sep"></div><button class="edit" id="exportbtn">Vie asetukset</button><button class="edit" id="importbtn">Tuo asetukset</button>'}
+function route(keep){var k=(location.hash||"#koti").slice(1);
 document.getElementById('app').innerHTML=CATS[k]&&ORDER.indexOf(k)>-1?cat(k):home();
 document.getElementById('menu').innerHTML=menu(k);
 document.getElementById('side').innerHTML=side();placeSide();
@@ -397,63 +348,28 @@ drag.style.transform='translateY('+(top-drag.getBoundingClientRect().top)+'px) s
 function endDrag(){if(!drag)return;drag.style.transform='';drag.classList.remove('drag');drag=null;DRAFT=[].map.call(M.querySelectorAll('.row'),function(r){return r.dataset.c})}
 M.addEventListener('pointerup',endDrag);M.addEventListener('pointercancel',endDrag);
 document.addEventListener('pointerdown',function(e){if(drag||document.getElementById('fab').contains(e.target)||e.target.closest('#ov'))return;M.classList.remove('open');if(EDIT){EDIT=false;route(true)}});
-// puhelin: pidä pallovalikko näkyvän alueen alakulmassa myös zoomattuna ja selaimen alapalkin kanssa
-(function(){var vv=window.visualViewport,f=document.getElementById('fab'),q=0;if(!vv||!f)return;
-function u(){q=0;var s=vv.scale||1;f.style.transform="";if(getComputedStyle(document.getElementById('ball')).display==="none")return;
-var cs=getComputedStyle(f),L=parseFloat(cs.left)||0,B=parseFloat(cs.bottom)||0,r=f.getBoundingClientRect(),
-dx=vv.offsetLeft+L/s-r.left,dy=vv.offsetTop+vv.height-B/s-r.bottom;
-if(Math.abs(s-1)<.01&&Math.abs(dx)<.5&&Math.abs(dy)<.5)return;
-f.style.transformOrigin="0 100%";f.style.transform="translate("+dx+"px,"+dy+"px) scale("+(1/s)+")"}
-function k(){if(!q)q=requestAnimationFrame(u)}
-vv.addEventListener('resize',k);vv.addEventListener('scroll',k);window.addEventListener('scroll',k,{passive:true});window.addEventListener('resize',k);u()})();
-document.getElementById('ball').onclick=function(){var m=document.getElementById('menu');if(m.classList.toggle('open'))m.scrollTop=0};
+document.getElementById('ball').onclick=function(){document.getElementById('menu').classList.toggle('open')};
 var WTOP=[];
 var WD=null,wstep=1;
 function $w(i){return document.getElementById(i)}
 function wesc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function wstem(w){var p=w.split(" "),l=p.pop(),n=l.length,c=n>=8?2:n>=6?1:0;return p.concat([l.slice(0,n-c)]).join(" ")+(c?"*":"")}
 function persist(){try{localStorage.setItem("custom",JSON.stringify(CUSTOM));localStorage.setItem("del",JSON.stringify(DEL));localStorage.setItem("order",JSON.stringify(ORDER))}catch(e){}}
-function wTerms(kws){var t=[];kws.forEach(function(k){if(k.t){k.v.forEach(function(v){t.push(v)});if(!k.id)t.push(k.k)}else{t.push(k.k);(k.v||[]).forEach(function(v){t.push(v)})}});return t.map(function(x){return x.trim().toLowerCase()}).filter(Boolean)}
-// hakusanan taivutusmuodot: alkuperäinen sana ja sen yleisimmät taivutusvartalot (esim. Suomi → Suomen, Turku → Turun, presidentti → presidentin, Virtanen → Virtasen)
-var WV="aeiouyäö";
-function wWeak(s){var r=[[/kk$/,"k"],[/pp$/,"p"],[/tt$/,"t"],[/nk$/,"ng"],[/mp$/,"mm"],[/nt$/,"nn"],[/lt$/,"ll"],[/rt$/,"rr"],[/ht$/,"hd"],[/([lrh])k$/,"$1",/([lrh])k$/,"$1j"],[/([aeiouyäö])k$/,"$1"],[/([aeiouyäöl])p$/,"$1v"],[/([aeiouyäö])t$/,"$1d"]];
-for(var i=0;i<r.length;i++)if(r[i][0].test(s)){var o=[s.replace(r[i][0],r[i][1])];if(r[i][2])o.push(s.replace(r[i][2],r[i][3]));return o}return[]}
-function wStrong(s){if(/ng$/.test(s))return s.replace(/ng$/,"nk");if(/[aeiouyäö][kpt]$/.test(s))return s+s.slice(-1);if(/[aeiouyäöhlnr]d$/.test(s))return s.replace(/d$/,"t");return s}
-function wForms(x){x=x.toLowerCase().trim();if(!x)return[];var p=x.split(/\s+/),w=p.pop(),pre=p.length?p.join(" ")+" ":"",n=w.length,o=[w];
-function add(s){if(s&&s.length>=4&&o.indexOf(s)<0)o.push(s)}
-add(wstem(w).replace("*",""));
-if(n>=4&&WV.indexOf(w[n-1])>-1){var v=w[n-1],b=w.slice(0,-1),bs=[b].concat(wWeak(b));
-bs.forEach(function(c){add(c+v);if(v==="i")add(c+"e");if(v==="a"||v==="ä"){add(c+"i");add(c+(v==="a"?"o":"ö"))}});
-if(v==="e"){add(w+"e");add(wStrong(b)+"ee");if(n>=5)add(b)}
-if(v==="y"&&WV.indexOf(w[n-2])<0)add(b+"i")}
-if(/nen$/.test(w)){add(w.slice(0,-3)+"se");add(w.slice(0,-3)+"s")}
-// epäsäännöllisemmät tyypit: mies → miehe, vesi → vede, kansi → kanne, puhelin → puhelime, vaalit → vaale, markkinat → markkino, olympialaiset → olympialaisi
-if(/ies$/.test(w))add(w.slice(0,-1)+"he");
-if(/[aeiouyäö]si$/.test(w))add(w.slice(0,-2)+"de");if(/[nlr]si$/.test(w))add(w.slice(0,-2)+w[n-3]+"e");
-if(n>=6&&/[^aeiouyäö]in$/.test(w))add(wStrong(w.slice(0,-2))+"ime");
-if(n>=6&&/[aeiouyäö]t$/.test(w)){var pl=w.slice(0,-1),pv=pl[pl.length-1],pb=pl.slice(0,-1);add(pl);if(pv==="i")add(pb+"e");if(pv==="a"||pv==="ä")add(pb+(pv==="a"?"o":"ö"));if(pv==="e"){add(pb+"i");add(pb)}}
-if(/[uy]s$/.test(w)){add(w.slice(0,-1)+"kse");add(w.slice(0,-2)+(w[n-2]==="u"?"ude":"yde"))}
-if(n>=5&&/[aäei]s$/.test(w)){var vv=w[n-2],st=w.slice(0,-2);add(st+vv+vv);add(wStrong(st)+vv+vv)}
-return o.map(function(s){return pre+s})}
-// yksi lauseke per hakusana: osuma, jos jokin sen muodoista alkaa sanan alusta
-function wRe(t){return new RegExp("(^|[^\\p{L}\\p{N}])(?:"+wForms(t).map(function(f){return f.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}).join("|")+")","iu")}
+function wTerms(kws){var t=[];kws.forEach(function(k){if(k.t){k.v.forEach(function(v){t.push(v)});if(!k.id)t.push(k.k)}else t.push(k.k)});return t.map(function(x){return wstem(x).replace("*","").toLowerCase()}).filter(Boolean)}
 function wSrcIds(src){var o=[];(src||[]).forEach(function(x){var id=typeof x==="string"?"":(x.id||""),nm=typeof x==="string"?x:(x.n||x.t||"");
 if(!id&&nm){var c=WCAT.filter(function(w){return w.nimi.toLowerCase()===nm.trim().toLowerCase()})[0];if(c)id=c.id}if(id&&o.indexOf(id)<0)o.push(id)});return o}
-function wPool(src){var ids=wSrcIds(src);if(ids.length){var fs=srcFeeds(src);return ALL.filter(function(n){return fs.indexOf(n.l)>-1})}
+function wPool(src){var ids=wSrcIds(src);if(ids.length)return ALL.filter(function(n){return ids.indexOf(n.l)>-1});
 var o=[];Object.keys(DATA).forEach(function(c){if(!CUSTOM[c])o=o.concat(DATA[c]||[])});return o.concat(ALL)}
 function wFind(kws,src){var T=wTerms(kws||[]),ids=wSrcIds(src),seen={},out=[];if(!T.length&&!ids.length)return out;
-var R=T.map(wRe);
+var R=T.map(function(w){return new RegExp("(^|[^\\p{L}\\p{N}])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"iu")});
 wPool(src).forEach(function(n){if(seen[n.u])return;var s=n.t+" "+n.s;if(!R.length||R.some(function(r){return r.test(s)})){seen[n.u]=1;out.push(n)}});
 return out.sort(function(a,b){return b.p-a.p})}
 var WSTOP=" the and for with from that this after over into says said will have has been were what when ja on ei että oli ovat se tai kuin mutta jo myös kun nyt sen tämä joka mitä ";
 function wWords(t){var o={};(t.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu)||[]).forEach(function(w){if(WSTOP.indexOf(" "+w+" ")<0)o[w]=1});return o}
 var BRK=/(^|[^\p{L}])(breaking|live:|live updates|latest:|urgent|just in|tuoreeltaan|kiireellinen|hetki hetkeltä|seuranta:|nyt:)/iu;
 var SEV=/(^|[^\p{L}])(killed|dead|deaths|explosion|earthquake|attack|evacuat|shooting|crash|emergency|kuoli|kuollut|kuolleita|räjähdy|hyökkäy|ammuskel|maanjäristy|evakuo|onnettomuu|hätätila)/iu;
-function buildCustom(){
-// uusi kategoria voi tarvita syötteitä, joita ei ole vielä ladattu: ladataan ne ja piirretään uudelleen
-var miss=needFeeds().filter(function(f){return !LOADED[f]&&!LOADING[f]});if(miss.length)loadFeeds(miss).then(function(){buildCustom();route(true)});
-Object.keys(CUSTOM).forEach(function(id){
-var R=wTerms(CUSTOM[id].kws).map(wRe);
+function buildCustom(){Object.keys(CUSTOM).forEach(function(id){
+var R=wTerms(CUSTOM[id].kws).map(function(w){return new RegExp("(^|[^\\p{L}\\p{N}])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"iu")});
 var L=wFind(CUSTOM[id].kws,CUSTOM[id].src).map(function(n){return{t:n.t,s:n.s,u:n.u,p:n.p,l:n.l,imp:false,hot:false,who:"",img:n.img,_imp:!!n.imp,_hot:!!n.hot}});
 if(!L.length){DATA[id]=L;return}
 // tärkein: eniten osumia otsikossa, sitten tiivistyksessä; alkuperäisen kategorian tärkeä uutinen saa lisäpisteitä
@@ -490,7 +406,6 @@ function wMatch(list,q){q=q.toLowerCase();return q?list.filter(function(x){retur
 function wPreview(){return "<h3>"+wesc(WD.name)+"</h3>"+wPrevBody()}
 function wPrevBody(){var h="";
 if(!WD.kws.length&&!wSrcIds(WD.src).length)return h+'<div class="whint">Valitse lähteitä listasta tai lisää hakusanoja, jotta uutisia voidaan valita.</div>';
-var miss=srcFeeds(WD.src).filter(function(f){return !LOADED[f]});if(miss.length){loadFeeds(miss).then(function(){if(WD&&wstep==4)wDraw()});return h+'<div class="whint">Ladataan uutisia…</div>'}
 var f=wFind(WD.kws,WD.src);
 if(!f.length)return h+'<div class="whint"><b>Ei osumia nykyisillä uutisilla.</b> Voit silti tallentaa kategorian tai palata lisäämään sanoja.</div>';
 h+='<div class="whint">Löytyi '+f.length+' uutista:</div>';
@@ -538,19 +453,17 @@ if(t.id==="wnext"){if(wstep==1&&!WD.name.trim()){$w("wnm").focus();return}
 if(wstep<4){wstep++;wDraw();return}
 var id="c"+Date.now();CUSTOM[id]={name:WD.name.trim(),src:WD.src.filter(function(s){return s.t.trim()}).map(function(s){return{n:s.t,id:s.id||"",rss:s.rss||""}}),kws:WD.kws};CATS[id]=CUSTOM[id].name;ORDER.push(id);persist();buildCustom();wClose();WD=null;location.hash="#"+id}});
 function wAiPrompt(){var n=WD&&WD.name&&WD.name.trim();
-return (n?'Kategoriani nimi on "'+n+'".\n\n':'')+'Autat minua tekemään hakusanoja uutisten suodattamiseen. Kysy minulta yksi kysymys kerrallaan ja odota vastaus ennen seuraavaa:\n1) Mikä on kategorian aihe?\n2) Mitkä asiat aiheessa kiinnostavat erityisesti (esim. henkilöt, joukkueet, yritykset, tapahtumat)?\n3) Haluatko hakusanat suomeksi, englanniksi vai molemmilla?\n\nTee vastausten perusteella 15–40 hakusanaa. Säännöt:\n- sanat perusmuodossa, ei taivutusmuotoja\n- jos sana taipuu epäsäännöllisesti (esim. mies → miehen, vesi → veden), kirjoita sen perään sulkuihin taivutusvartalo, useampi vinoviivalla, vähintään 4 kirjainta: mies (miehe), vesi (vede/vett). Älä lisää sulkuja säännöllisesti taipuville sanoille\n- vähintään 3 kirjainta, nimet ja lyhenteet käyvät\n- ei toistoja\n\nKirjoita lopuksi yksi lyhyt rivi (esim. \"Tässä hakusanat:\") ja sen alle kaikki hakusanat yhteen koodilohkoon (```) yhdellä rivillä pilkuilla eroteltuna, jotta voin kopioida ne yhdellä napilla. Älä kirjoita koodilohkon jälkeen mitään.'}
+return (n?'Kategoriani nimi on "'+n+'".\n\n':'')+'Autat minua tekemään hakusanoja uutisten suodattamiseen. Kysy minulta yksi kysymys kerrallaan ja odota vastaus ennen seuraavaa:\n1) Mikä on kategorian aihe?\n2) Mitkä asiat aiheessa kiinnostavat erityisesti (esim. henkilöt, joukkueet, yritykset, tapahtumat)?\n3) Haluatko hakusanat suomeksi, englanniksi vai molemmilla?\n\nTee vastausten perusteella 15–40 hakusanaa. Säännöt:\n- sanat perusmuodossa, ei taivutusmuotoja\n- vähintään 3 kirjainta, nimet ja lyhenteet käyvät\n- ei toistoja\n\nKirjoita lopuksi yksi lyhyt rivi (esim. \"Tässä hakusanat:\") ja sen alle kaikki hakusanat yhteen koodilohkoon (```) yhdellä rivillä pilkuilla eroteltuna, jotta voin kopioida ne yhdellä napilla. Älä kirjoita koodilohkon jälkeen mitään.'}
 function wAiPanel(){return '<div class="wor">– TAI –</div><div class="waiwrap" id="waiwrap"><button class="wbtn waib" id="waibtn">✨ Luo hakusanat tekoälyllä</button></div><div class="waip" id="waip" hidden>'+
 '<ol class="waisteps"><li>Kopioi prompti ja liitä se omaan tekoälyysi.</li><li>Vastaa tekoälyn kysymyksiin.</li><li>Kopioi tekoälyn antamat hakusanat ja liitä ne alla olevaan kenttään.</li></ol>'+
 '<textarea id="waiprompt" class="hid" rows="5" readonly aria-hidden="true" tabindex="-1"></textarea><div class="wrow cprow"><span class="waist" id="wcopyst"></span><button class="wbtn" id="wcopy">Kopioi prompti</button></div>'+
 '<textarea id="waiin" rows="3" placeholder="Liitä tekoälyn vastaus tähän"></textarea><div class="wrow"><span class="waist" id="waist"></span><button class="wbtn p" id="waiadd">Lisää hakusanat</button></div></div>'}
-function wParseAI(txt){return wParseAIv(txt).map(function(o){return o.w})}
-// hakusanat ja niiden mahdolliset vartalot sulkeissa: "mies (miehe)" → {w:"mies",v:["miehe"]}
-function wParseAIv(txt){txt=String(txt||"").replace(/```[a-z]*/gi,"");var lines=txt.split(/\n+/),many=lines.filter(function(l){return (l.match(/,/g)||[]).length>=3});
+function wParseAI(txt){txt=String(txt||"").replace(/```[a-z]*/gi,"");var lines=txt.split(/\n+/),many=lines.filter(function(l){return (l.match(/,/g)||[]).length>=3});
 var parts=(many.length?many:lines).join(",").split(/[,;\n]+/),seen={},out=[];
-parts.forEach(function(p){var m=p.match(/\(([^)]*)\)/),v=[];if(m){m[1].split(/[\/|]+/).forEach(function(x){x=x.replace(/["'`´“”‘’*]/g,"").trim().toLowerCase();if(x.length>=4&&x.indexOf(" ")<0&&v.indexOf(x)<0&&v.length<3)v.push(x)});p=p.replace(/\([^)]*\)/g," ")}p=p.replace(/^[\s\-*•·\d.)]+/,"").replace(/["'`´“”‘’\[\]{}()]/g,"").replace(/[:.!?]+$/,"").replace(/\s+/g," ").trim();
-if(p.length<3||p.length>40||p.split(" ").length>4)return;var k=p.toLowerCase();if(seen[k])return;seen[k]=1;out.push({w:p,v:v.filter(function(x){return x!==k})})});return out.slice(0,100)}
+parts.forEach(function(p){p=p.replace(/^[\s\-*•·\d.)]+/,"").replace(/["'`´“”‘’\[\]{}()]/g,"").replace(/[:.!?]+$/,"").replace(/\s+/g," ").trim();
+if(p.length<3||p.length>40||p.split(" ").length>4)return;var k=p.toLowerCase();if(seen[k])return;seen[k]=1;out.push(p)});return out.slice(0,100)}
 function wEditPrev(){var p=$w("wprev");if(p)p.innerHTML=wPrevBody()}
-function wEdit(id){var c=CUSTOM[id];if(!c)return;M.classList.remove("open");if(window.obEdit){obEdit(id);return}
+function wEdit(id){var c=CUSTOM[id];if(!c)return;M.classList.remove("open");
 var src=(c.src||[]).map(function(x){if(typeof x==="string"){var m=WCAT.filter(function(w){return w.nimi.toLowerCase()===x.trim().toLowerCase()})[0];return m?{t:m.nimi,ok:true,id:m.id,rss:m.rss}:{t:x,ok:false}}return{t:x.n||x.t||"",ok:!!x.id,id:x.id||"",rss:x.rss||""}});
 if(!src.length)src.push({t:"",ok:false});
 WD={edit:id,name:c.name,src:src,kws:JSON.parse(JSON.stringify(c.kws||[]))};wstep=0;
@@ -589,31 +502,25 @@ var PACKS=[],F=null,VIEW=null,SEL=[],JUSTN=[],OPEN={},LANG={fi:true,en:true},las
 function $(i){return document.getElementById(i)}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function rx(q){return new RegExp("(^|[^\\p{L}\\p{N}])"+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"iu")}
-function getSrc(id){id=ALIAS[id]||id;return WCAT.filter(function(x){return x.id===id})[0]}
+function getSrc(id){return WCAT.filter(function(x){return x.id===id})[0]}
 function getTop(id){return WTOP.filter(function(x){return x.id===id})[0]}
 function names(){return ORDER.map(function(k){return CATS[k]})}
-function exists(n,skip){n=n.toLowerCase();return ORDER.some(function(k){return k!==skip&&String(CATS[k]).toLowerCase()===n})}
+function exists(n){n=n.toLowerCase();return names().some(function(c){return String(c).toLowerCase()===n})}
 function blank(){return{name:"",src:[],kws:[],touched:false}}
-function saveCat(c,old){var id=old||"c"+Date.now()+Math.floor(Math.random()*1000);
+function saveCat(c){var id="c"+Date.now()+Math.floor(Math.random()*1000);
 CUSTOM[id]={name:c.name,src:c.src.map(function(s){var x=s.id?getSrc(s.id):null;return{n:s.n,id:s.id||"",rss:x?x.rss:(s.url||"")}}),kws:c.kws};
-CATS[id]=c.name;if(!old)ORDER.push(id);persist();buildCustom();route(true)}
+CATS[id]=c.name;ORDER.push(id);persist();buildCustom();route(true)}
 var LOGO='<svg class="wlogo" viewBox="0 0 193 79" aria-label="FMFN"><text x="96.5" y="47" text-anchor="middle" textLength="179" lengthAdjust="spacingAndGlyphs" font-size="50">FMFN</text><text x="96.5" y="69" text-anchor="middle" textLength="179" lengthAdjust="spacingAndGlyphs" font-size="14">FilterMyF*cka*sNews</text></svg>';
 
 /* ikkunan runko */
-function lockBody(){if(LOCKY!==null)return;LOCKY=window.scrollY;var b=document.body.style;b.position="fixed";b.top=-LOCKY+"px";b.left="0";b.right="0";b.overflow="hidden"}
-function unlockBody(){if(LOCKY===null)return;var b=document.body.style,y=LOCKY;LOCKY=null;b.position=b.top=b.left=b.right=b.overflow="";window.scrollTo(0,y)}
-var LOCKY=null;
-// puhelimella ei avata näppäimistöä automaattisesti
-function softFocus(el){if(el&&!(window.matchMedia&&matchMedia("(pointer:coarse)").matches))el.focus()}
-function openOv(html,label){if($("obOv").hidden){lastFocus=document.activeElement;lockBody()}$("obSheet").setAttribute("aria-label",label);$("obSheet").innerHTML=html;$("obOv").hidden=false;try{M.classList.remove("open")}catch(e){}}
-function closeOv(){VIEW=null;SEL=[];F=null;$("obOv").hidden=true;unlockBody();if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function openOv(html,label){if($("obOv").hidden)lastFocus=document.activeElement;$("obSheet").setAttribute("aria-label",label);$("obSheet").innerHTML=html;$("obOv").hidden=false;document.body.style.overflow="hidden";try{M.classList.remove("open")}catch(e){}}
+function closeOv(){VIEW=null;SEL=[];F=null;$("obOv").hidden=true;document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 function shell(title,body,foot){return '<button class="x" id="sClose" aria-label="Sulje">✕</button><div class="chead"><h3>'+title+'</h3></div>'+body+'<div id="obConfirm"></div><div class="cfoot"><span class="msg" id="obMsg" role="status"></span>'+foot+'</div>'}
 function doneAside(){return '<aside class="done" aria-label="Luodut kategoriat"><h4>Luodut kategoriat</h4><ul id="obDone"></ul></aside>'}
 function drawDone(){var n=names();$("obDone").innerHTML=n.length?n.map(function(c){return '<li'+(JUSTN.indexOf(c)>-1?' class="new"':'')+'>'+esc(c)+'</li>'}).join(''):'<li class="none">Ei vielä yhtään. Tallennettu kategoria näkyy tässä.</li>'}
 function msg(t,cls){var m=$("obMsg");m.textContent=t;m.className="msg "+(cls||"")}
-// vahvistus ponnahdusikkunana, samaan tyyliin kuin kategorian poisto
-function ask(text,keep,go,fn){$("obConfirm").innerHTML='<div class="askov" id="kOv"><div class="askdlg" role="alertdialog" aria-modal="true" aria-labelledby="kTxt"><h3 id="kTxt">'+text+'</h3><div class="wrow end"><button class="wbtn" id="kKeep">'+keep+'</button><button class="wbtn red" id="kGo">'+go+'</button></div></div></div>';
-var shut=function(){$("obConfirm").innerHTML=""};$("kKeep").onclick=shut;$("kOv").onclick=function(e){if(e.target.id==="kOv")shut()};$("kGo").onclick=fn;$("kKeep").focus()}
+function ask(text,keep,go,fn){$("obConfirm").innerHTML='<div class="confirm"><span>'+text+'</span><button class="btn" id="kKeep">'+keep+'</button><button class="btn p" id="kGo">'+go+'</button></div>';
+$("kKeep").onclick=function(){$("obConfirm").innerHTML=""};$("kGo").onclick=fn;$("kKeep").focus()}
 function escHandler(){if(VIEW==="welcome")closeWelcome();else if(VIEW==="ready")leaveReady(closeOv);else if(VIEW==="own")tryLeave(closeOv);else closeOv()}
 
 /* tervetuloa */
@@ -626,7 +533,7 @@ function closeWelcome(){setWelcomed();closeOv()}
 
 /* valinta: valmiit vai omat */
 function openChoice(){F=null;VIEW="choice";
-openOv('<button class="x" id="sClose" aria-label="Sulje">✕</button><div class="choice"><button class="opt" id="oReady"><span class="t">Valitse valmiit kategoriat</span><p>Valmiiksi kootut kategoriat, joiden lähteitä voit muokata myöhemmin.</p><span class="pill">Valitse valmiit</span></button><div class="div" role="presentation"></div><button class="opt" id="oOwn"><span class="t">Luo omat kategoriat</span><p>Nimeä kategoria, valitse lähteet ja kirjoita omat hakusanat.</p><span class="pill">Luo omat</span></button></div>',"Miten aloitetaan");
+openOv('<button class="x" id="sClose" aria-label="Sulje">✕</button><div class="choice"><button class="opt" id="oReady"><span class="t">Valitse valmiit kategoriat</span><p>Valmiit kokonaisuudet, joissa lähteet ja hakusanat on jo valittu.</p><span class="pill">Valitse valmiit</span></button><div class="div" role="presentation"></div><button class="opt" id="oOwn"><span class="t">Luo omat kategoriat</span><p>Nimeä kategoria, valitse lähteet ja kirjoita omat hakusanat.</p><span class="pill">Luo omat</span></button></div>',"Miten aloitetaan");
 $("sClose").onclick=closeOv;$("oReady").onclick=openReady;$("oOwn").onclick=openCreator}
 
 /* valmiit kategoriat ruudukkona */
@@ -639,12 +546,8 @@ $("sClose").onclick=function(){leaveReady(closeOv)};$("toOwn").onclick=function(
 $("rNext").onclick=saveSel;$("rDone").onclick=function(){if(!SEL.length||saveSel())closeOv()}}
 // pitkä nimi tai pitkä yksittäinen sana saa pienemmän fontin, jotta sana ei katkea
 function longName(n){return n.length>12||n.split(/\s+/).some(function(w){return w.length>8})}
-// "yleinen"-loppuiset nimet: jokainen sana omalle rivilleen ja "yleinen" pienempänä muodossa "-yleinen"
-function hasYl(n){return /(^|\s)yleinen$/i.test(n.trim())}
-function tileLong(n){return hasYl(n)?n.split(/\s+/).some(function(w){return w.length>8}):longName(n)}
-function tileName(n){if(!hasYl(n))return esc(n);return n.trim().split(/\s+/).map(function(w){return /^yleinen$/i.test(w)?'<span class="yl">-'+esc(w)+'</span>':esc(w)}).join('<br>')}
 function packTile(i){var p=PACKS[i],made=exists(p.nimi),on=SEL.indexOf(i)>-1,nt=(p.aiheet||[]).length;
-return '<button class="tile'+(made?' made':'')+'" data-tile="'+i+'" aria-pressed="'+(on?'true':'false')+'"'+(made?' aria-disabled="true"':'')+'><span class="ck">'+(made||on?'✓':'')+'</span><span class="tn'+(tileLong(p.nimi)?' long':'')+'" lang="fi">'+tileName(p.nimi)+'</span><span class="tm">'+(made?'Lisätty':p.lahteet.length+' lähdettä · '+nt+(nt===1?' aihe':' aihetta'))+'</span></button>'}
+return '<button class="tile'+(made?' made':'')+'" data-tile="'+i+'" aria-pressed="'+(on?'true':'false')+'"'+(made?' aria-disabled="true"':'')+'><span class="ck">'+(made||on?'✓':'')+'</span><span class="tn'+(longName(p.nimi)?' long':'')+'" lang="fi">'+esc(p.nimi)+'</span><span class="tm">'+(made?'Lisätty':p.lahteet.length+' lähdettä · '+nt+(nt===1?' aihe':' aihetta'))+'</span></button>'}
 // ryhmät ensiesiintymisjärjestyksessä; ix = ryhmän kategorioiden PACKS-indeksit
 function groupList(){var G=[],m={};PACKS.forEach(function(p,i){if(!p.ryhma)return;if(!m[p.ryhma]){m[p.ryhma]={n:p.ryhma,ix:[]};G.push(m[p.ryhma])}m[p.ryhma].ix.push(i)});return G}
 function groupAvail(g){return g.ix.filter(function(i){return !exists(PACKS[i].nimi)})}
@@ -654,20 +557,6 @@ return '<div class="gwrap"><button class="tile gtile'+(done?' made':'')+'" data-
 '<button class="gexp" data-gexp="'+gi+'" aria-expanded="'+open+'" aria-controls="obGrp'+gi+'" aria-label="'+(open?'Piilota':'Näytä')+' ryhmän '+esc(g.n)+' kategoriat">▾</button></div>'+
 (open?'<div class="gkids" id="obGrp'+gi+'" role="group" aria-label="'+esc(g.n)+'">'+g.ix.map(packTile).join('')+'</div>':'')}
 function drawGrid(){var G=groupList();$("obGrid").innerHTML=G.map(groupTile).join('')+PACKS.map(function(p,i){return p.ryhma?'':packTile(i)}).join('')}
-// ryhmän avaus ja sulkeminen liukuvalla animaatiolla
-var GANIM=false;
-function toggleGroup(gx){if(GANIM)return;var gi=gx.dataset.gexp,gg=groupList()[+gi],D=300,
-calm=!document.body.animate||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches),
-shut=[{height:"0px",paddingTop:"0px",paddingBottom:"0px",marginTop:"-12px",opacity:0}];
-function refocus(){$("obGrid").querySelector('[data-gexp="'+gi+'"]').focus()}
-if(OPEN[gg.n]){var k=$("obGrp"+gi);gx.setAttribute("aria-expanded","false");
-if(calm||!k){OPEN[gg.n]=false;drawGrid();refocus();return}
-GANIM=true;k.style.overflow="hidden";var h=k.offsetHeight;
-k.animate([{height:h+"px",opacity:1}].concat(shut),{duration:D,easing:"ease-in-out",fill:"forwards"}).onfinish=function(){GANIM=false;OPEN[gg.n]=false;drawGrid();refocus()};return}
-OPEN[gg.n]=true;drawGrid();refocus();var k2=$("obGrp"+gi),b=$("obGrid").querySelector('[data-gexp="'+gi+'"]');
-if(calm||!k2)return;GANIM=true;k2.style.overflow="hidden";var h2=k2.offsetHeight;
-b.animate([{transform:"rotate(0deg)"},{transform:"rotate(180deg)"}],{duration:D,easing:"ease-in-out"});
-k2.animate(shut.concat([{height:h2+"px",opacity:1}]),{duration:D,easing:"ease-in-out"}).onfinish=function(){GANIM=false;k2.style.overflow=""}}
 function saveSel(){if(!SEL.length){msg("Valitse vähintään yksi kategoria.","err");return false}
 var added=[];SEL.forEach(function(i){var p=PACKS[i];if(exists(p.nimi))return;saveCat(packCat(p));added.push(p.nimi)});SEL=[];JUSTN=added;drawGrid();drawDone();
 msg("✓ "+added.join(", ")+" tallennettu. Valitse lisää tai paina Valmis.","ok");return true}
@@ -675,21 +564,11 @@ function leaveReady(fn){if(SEL.length)ask("Valintojasi ei ole tallennettu.","Jat
 
 /* oma kategoria: kaikki samassa näkymässä */
 function openCreator(){F=blank();VIEW="own";JUSTN=[];
-openOv(shell("Luo oma kategoria",'<div class="cbody own"><div class="form" id="obForm"></div>'+doneAside()+'</div>',
+openOv(shell("Luo oma kategoria",'<div class="cbody"><div class="form" id="obForm"></div>'+doneAside()+'</div>',
 '<button class="tl" id="toReady">Lisää valmiit kategoriat</button><button class="btn" id="cNext">Tallenna ja lisää</button><button class="btn p" id="cDone">Valmis</button>'),"Luo oma kategoria");
-drawForm();drawDone();softFocus($("fName"));
+drawForm();drawDone();$("fName").focus();
 $("sClose").onclick=function(){tryLeave(closeOv)};$("toReady").onclick=function(){tryLeave(openReady)};
 $("cNext").onclick=function(){if(commit())reset()};$("cDone").onclick=function(){if(isEmpty()){closeOv();return}if(commit())closeOv()}}
-/* olemassa olevan oman kategorian muokkaus: sama näkymä kuin luonnissa */
-function openEditor(id){var c=CUSTOM[id];if(!c)return;VIEW="own";JUSTN=[];
-F={edit:id,name:c.name,touched:false,kws:JSON.parse(JSON.stringify(c.kws||[])),src:(c.src||[]).map(function(x){
-if(typeof x==="string"){var m=WCAT.filter(function(w){return w.nimi.toLowerCase()===x.trim().toLowerCase()})[0];return m?{n:m.nimi,id:m.id}:{n:x,id:"",url:""}}
-var g=x.id?getSrc(x.id):null;return g?{n:g.nimi,id:g.id}:{n:x.n||x.t||"",id:"",url:x.rss||""}}).filter(function(x){return x.n})};
-openOv(shell("Muokkaa kategoriaa",'<div class="cbody own"><div class="form" id="obForm"></div>'+doneAside()+'</div>',
-'<button class="tl" id="eCancel">Peruuta</button><button class="btn p" id="eSave">Tallenna muutokset</button>'),"Muokkaa kategoriaa");
-drawForm();drawDone();
-$("sClose").onclick=$("eCancel").onclick=function(){tryLeave(closeOv)};
-$("eSave").onclick=function(){if(commit())closeOv()}}
 function drawForm(){$("obForm").innerHTML='<div class="sec" id="secName"><h4><label for="fName">Nimi</label></h4><input class="in" id="fName" maxlength="30" placeholder="Esim. Tekoäly" value="'+esc(F.name)+'" aria-describedby="errName"><p class="ferr" id="errName" hidden></p></div>'+
 '<div class="sec" id="secSrc"><h4><label for="fSrc">Lähteet</label></h4><div class="field"><input class="in" id="fSrc" autocomplete="off" placeholder="Valitse tai hae lähdettä, esim. Yle tai BBC" role="combobox" aria-expanded="false" aria-controls="srcSug" aria-autocomplete="list" aria-describedby="errSrc"><button type="button" class="sarrow" id="srcToggle" aria-label="Näytä kaikki lähteet" aria-expanded="false" aria-controls="srcSug">▾</button><div class="sug" id="srcSug" role="listbox" aria-label="Lähteet" aria-multiselectable="true"></div></div><p class="ferr" id="errSrc" hidden></p><div class="srow"><p class="hint">Avaa lista, valitse useita tai kirjoita nimi. Voit myös liittää sivuston osoitteen.</p></div><div class="chips" id="srcChips"></div></div>'+
 '<div class="sec"><h4><label for="fKw">Hakusanat</label></h4><div class="field"><input class="in" id="fKw" autocomplete="off" placeholder="Kirjoita hakusana"><div class="sug" id="kwSug"></div></div><p class="hint">Kirjoita hakusana ja paina pilkkua tai Enteriä. Ilman hakusanoja näytetään kaikki valittujen lähteiden uutiset.</p><div id="kwList"></div>'+
@@ -698,7 +577,7 @@ drawSrc();drawKw()}
 function drawSrc(){$("srcChips").innerHTML=F.src.map(function(s,i){return '<span class="chip">'+esc(s.n)+'<button data-ors="'+i+'" aria-label="Poista '+esc(s.n)+'">✕</button></span>'}).join('')}
 function drawKw(){var h="",ex=[];F.kws.forEach(function(k,i){if(!k.t){ex.push(i);return}
 h+='<div class="kw"><span class="lbl">Aihe</span><span class="chip"><b>'+esc(k.k)+'</b><button data-ork="'+i+'" aria-label="Poista aihe">✕</button></span><div class="chips">'+k.v.map(function(v,j){return '<span class="chip v">'+esc(v)+'<button data-orv="'+i+'-'+j+'" aria-label="Poista '+esc(v)+'">✕</button></span>'}).join('')+'</div></div>'});
-if(ex.length)h+='<div class="kw"><span class="lbl">Tarkat hakusanat</span><div class="chips">'+ex.map(function(i){var sv=F.kws[i].v||[];return '<span class="chip"'+(sv.length?' title="Etsitään myös: '+esc(sv.join(", "))+'"':'')+'>'+esc(F.kws[i].k)+(sv.length?'<small class="stm">'+esc(sv.join(" / "))+'</small>':'')+'<button data-ork="'+i+'" aria-label="Poista '+esc(F.kws[i].k)+'">✕</button></span>'}).join('')+'</div></div>';
+if(ex.length)h+='<div class="kw"><span class="lbl">Tarkat hakusanat</span><div class="chips">'+ex.map(function(i){return '<span class="chip">'+esc(F.kws[i].k)+'<button data-ork="'+i+'" aria-label="Poista '+esc(F.kws[i].k)+'">✕</button></span>'}).join('')+'</div></div>';
 $("kwList").innerHTML=h}
 // lähdelista: kaikki lähteet aakkosjärjestyksessä, suodatettuna kielellä ja haulla
 function srcList(q){q=(q||"").trim();var r=q?rx(q.toLowerCase()):null;
@@ -714,16 +593,16 @@ function addTopic(id){var x=getTop(id);if(!x||F.kws.some(function(k){return k.id
 function addWord(w){w=w.trim().toLowerCase();if(!w||F.kws.some(function(k){return !k.t&&k.k===w}))return;F.kws.push({k:w,t:false,v:[]});F.touched=true;drawKw()}
 function isEmpty(){return !F.name.trim()&&!F.src.length&&!F.kws.length}
 function commit(){var nm=F.name.trim(),en="",es="";
-if(!nm)en="*Kategorialta puuttuu nimi.";else if(exists(nm,F.edit))en="*Sinulla on jo kategoria nimeltä "+nm+".";
+if(!nm)en="*Kategorialta puuttuu nimi.";else if(exists(nm))en="*Sinulla on jo kategoria nimeltä "+nm+".";
 if(!F.src.length)es="*Lisää vähintään yksi lähde.";
 setErr("Name",en);setErr("Src",es);
 if(en||es){msg("Täydennä punaisella merkityt kohdat.","err");(en?$("fName"):$("fSrc")).focus();return false}
-var nc={name:nm,src:F.src.slice(),kws:JSON.parse(JSON.stringify(F.kws))};if(F.edit&&CUSTOM[F.edit]){saveCat(nc,F.edit);return true}saveCat(nc);JUSTN=[nm];drawDone();return true}
-function reset(){var nm=JUSTN[0];F=blank();drawForm();$("obForm").scrollTop=0;msg("✓ "+nm+" tallennettu. Lisää seuraava kategoria.","ok");softFocus($("fName"))}
+saveCat({name:nm,src:F.src.slice(),kws:JSON.parse(JSON.stringify(F.kws))});JUSTN=[nm];drawDone();return true}
+function reset(){var nm=JUSTN[0];F=blank();drawForm();$("obForm").scrollTop=0;msg("✓ "+nm+" tallennettu. Lisää seuraava kategoria.","ok");$("fName").focus()}
 function tryLeave(fn){if(isEmpty()||!F.touched){fn();return}ask("Hylätäänkö keskeneräinen kategoria?","Jatka muokkausta","Hylkää",fn)}
 
 /* tekoälyprompti */
-function aiPrompt(){var n=F.name.trim();return (n?'Kategoriani nimi on "'+n+'".\n\n':'')+'Autat minua tekemään hakusanoja uutisten suodattamiseen. Kysy minulta yksi kysymys kerrallaan ja odota vastaus ennen seuraavaa:\n1) Mikä on kategorian aihe?\n2) Mitkä asiat aiheessa kiinnostavat erityisesti (esim. henkilöt, joukkueet, yritykset, tapahtumat)?\n3) Haluatko hakusanat suomeksi, englanniksi vai molemmilla?\n\nTee vastausten perusteella 15–40 hakusanaa. Säännöt:\n- sanat perusmuodossa, ei taivutusmuotoja\n- jos sana taipuu epäsäännöllisesti (esim. mies → miehen, vesi → veden), kirjoita sen perään sulkuihin taivutusvartalo, useampi vinoviivalla, vähintään 4 kirjainta: mies (miehe), vesi (vede/vett). Älä lisää sulkuja säännöllisesti taipuville sanoille\n- vähintään 3 kirjainta, nimet ja lyhenteet käyvät\n- ei toistoja\n\nKirjoita lopuksi yksi lyhyt rivi (esim. "Tässä hakusanat:") ja sen alle kaikki hakusanat yhteen koodilohkoon (```) yhdellä rivillä pilkuilla eroteltuna, jotta voin kopioida ne yhdellä napilla. Älä kirjoita koodilohkon jälkeen mitään.'}
+function aiPrompt(){var n=F.name.trim();return (n?'Kategoriani nimi on "'+n+'".\n\n':'')+'Autat minua tekemään hakusanoja uutisten suodattamiseen. Kysy minulta yksi kysymys kerrallaan ja odota vastaus ennen seuraavaa:\n1) Mikä on kategorian aihe?\n2) Mitkä asiat aiheessa kiinnostavat erityisesti (esim. henkilöt, joukkueet, yritykset, tapahtumat)?\n3) Haluatko hakusanat suomeksi, englanniksi vai molemmilla?\n\nTee vastausten perusteella 15–40 hakusanaa. Säännöt:\n- sanat perusmuodossa, ei taivutusmuotoja\n- vähintään 3 kirjainta, nimet ja lyhenteet käyvät\n- ei toistoja\n\nKirjoita lopuksi yksi lyhyt rivi (esim. "Tässä hakusanat:") ja sen alle kaikki hakusanat yhteen koodilohkoon (```) yhdellä rivillä pilkuilla eroteltuna, jotta voin kopioida ne yhdellä napilla. Älä kirjoita koodilohkon jälkeen mitään.'}
 
 /* tapahtumat ikkunan sisällä */
 document.addEventListener("input",function(e){if(!F||!e.target.closest("#obOv"))return;var t=e.target;
@@ -737,13 +616,12 @@ document.addEventListener("focusin",function(e){if(!F||$("obOv").hidden)return;i
 document.addEventListener("keydown",function(e){if($("obOv").hidden)return;
 if(F&&(e.key==="ArrowDown"||e.key==="ArrowUp")&&e.target.closest("#secSrc .field")){var o=[].slice.call($("srcSug").querySelectorAll("button"));if(!o.length){if(e.target.id==="fSrc"&&e.key==="ArrowDown")showSrc();o=[].slice.call($("srcSug").querySelectorAll("button"));if(!o.length)return}
 e.preventDefault();var k=o.indexOf(document.activeElement);if(e.key==="ArrowDown")(o[k+1]||o[0]).focus();else if(k<=0)$("fSrc").focus();else o[k-1].focus();return}
-if(e.key==="Escape"&&$("kOv")){$("obConfirm").innerHTML="";return}
 if(e.key==="Escape"){var sug=$("obOv").querySelector(".sug:not(:empty)");if(sug){if(sug.id==="srcSug"){hideSrc();$("fSrc").focus()}else sug.innerHTML="";return}escHandler();return}
 if(e.key==="Enter"&&e.target.id==="fKw"){e.preventDefault();addWord(e.target.value);e.target.value="";$("kwSug").innerHTML=""}
 if(e.key==="Enter"&&e.target.id==="fSrc"){e.preventDefault();var first=$("srcSug").querySelector("button");if(first)first.click()}});
 document.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest("#obOv"))return;
 var gx=e.target.closest("[data-gexp]");
-if(gx&&VIEW==="ready"){toggleGroup(gx);return}
+if(gx&&VIEW==="ready"){var gg=groupList()[+gx.dataset.gexp];OPEN[gg.n]=!OPEN[gg.n];drawGrid();$("obGrid").querySelector('[data-gexp="'+gx.dataset.gexp+'"]').focus();return}
 var gt=e.target.closest("[data-group]");
 if(gt&&VIEW==="ready"){var gi=+gt.dataset.group,av=groupAvail(groupList()[gi]);if(!av.length)return;
 var all=av.every(function(i){return SEL.indexOf(i)>-1});if(all)SEL=SEL.filter(function(i){return av.indexOf(i)<0});else av.forEach(function(i){if(SEL.indexOf(i)<0)SEL.push(i)});
@@ -768,11 +646,11 @@ if(b.id==="aiOpen"){$("aiWrap").hidden=true;$("aiPanel").hidden=false;$("aiCopy"
 if(b.id==="aiCopy"){var pt=aiPrompt(),st=$("cpSt"),ta=$("aiPrompt");ta.value=pt;
 var fb=function(){ta.hidden=false;ta.focus();ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(err){}st.textContent=ok?"Kopioitu!":"Kopioi prompti kentästä.";if(ok)ta.hidden=true};
 try{navigator.clipboard.writeText(pt).then(function(){st.textContent="Kopioitu!"},fb)}catch(err){fb()}return}
-if(b.id==="aiAdd"){var ws=wParseAIv($("aiIn").value),b4=F.kws.length;ws.forEach(function(o){var w=o.w.toLowerCase(),ex=F.kws.filter(function(k){return !k.t&&k.k===w})[0];if(ex){ex.v=ex.v||[];o.v.forEach(function(x){if(ex.v.indexOf(x)<0)ex.v.push(x)})}else F.kws.push({k:w,t:false,v:o.v})});var n=F.kws.length-b4;
+if(b.id==="aiAdd"){var ws=wParseAI($("aiIn").value),b4=F.kws.length;ws.forEach(function(w){w=w.toLowerCase();if(!F.kws.some(function(k){return !k.t&&k.k===w}))F.kws.push({k:w,t:false,v:[]})});var n=F.kws.length-b4;
 if(n){F.touched=true;drawKw();$("aiIn").value=""}$("aiSt").textContent=ws.length?"Lisättiin "+n+" hakusanaa.":"Hakusanoja ei löytynyt. Liitä pilkuilla eroteltu lista.";return}});
 
 window.obLoad=function(){return fetch("oletus_lahteet.json").then(function(r){return r.ok?r.json():null}).then(function(j){PACKS=(j&&j.valmiit)||[]}).catch(function(){})};
-window.obOpenChoice=openChoice;window.obEdit=openEditor;
+window.obOpenChoice=openChoice;
 window.obStart=function(){if(!ORDER.length&&!welcomed())openWelcome()};
 })();
 
